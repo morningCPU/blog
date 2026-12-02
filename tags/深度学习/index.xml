@@ -1,0 +1,1501 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>深度学习 on morningCPU</title><link>https://morningCPU.github.io/blog/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/</link><description>Recent content in 深度学习 on morningCPU</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>morningCPU</copyright><lastBuildDate>Wed, 02 Dec 2026 15:39:41 +0800</lastBuildDate><atom:link href="https://morningCPU.github.io/blog/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/index.xml" rel="self" type="application/rss+xml"/><item><title>深度学习-LSTM与GRU</title><link>https://morningCPU.github.io/blog/p/020/</link><pubDate>Wed, 02 Dec 2026 15:39:41 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/020/</guid><description>&lt;h1 id="lstm与gru">&lt;a href="#lstm%e4%b8%8egru" class="header-anchor">&lt;/a>LSTM与GRU
+&lt;/h1>&lt;h2 id="1-rnn的问题">&lt;a href="#1-rnn%e7%9a%84%e9%97%ae%e9%a2%98" class="header-anchor">&lt;/a>1. RNN的问题
+&lt;/h2>&lt;p>&lt;strong>(1) 早期信息容易被遗忘&lt;/strong>&lt;br>
+早期的信息经过多层的运算越来越小，前面的信息不断被压缩，记忆就越来越弱&lt;/p>
+&lt;p>&lt;strong>(2) 梯度爆炸与梯度消失&lt;/strong>&lt;br>
+多层包围运算容易发生&lt;/p>
+&lt;blockquote>
+&lt;p>LSTM与GRU解决问题的思路就是让重要信息与梯度更容易穿过时间链&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="2-lstm">&lt;a href="#2-lstm" class="header-anchor">&lt;/a>2. LSTM
+&lt;/h2>&lt;p>Long Short-Term Memory&lt;/p>
+&lt;p>把长期记忆从隐藏状态中分离出来&lt;/p>
+&lt;p>在隐藏态h的基础上加入了一个细胞态c&lt;/p>
+&lt;blockquote>
+&lt;p>细胞状态c用于长期记忆，负责把需要保留的信息传向后续时间步&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796197638075.png"
+width="742"
+height="362"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796197638075_hu3258173218991642661.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796197638075_hu6340672803766705121.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796197638075"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796197638075.png"
+>
+&lt;/p>
+&lt;h2 id="3-门控机制">&lt;a href="#3-%e9%97%a8%e6%8e%a7%e6%9c%ba%e5%88%b6" class="header-anchor">&lt;/a>3. 门控机制
+&lt;/h2>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796197650277.png"
+width="1600"
+height="672"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796197650277_hu1615086852571295288.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796197650277_hu15698280818327352423.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796197650277"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796197650277.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198224549.png"
+width="1672"
+height="680"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796198224549_hu3703457207347914023.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796198224549_hu6190881784921162392.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796198224549"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198224549.png"
+>
+&lt;/p>
+&lt;p>有四个门：遗忘门，候选记忆，输入门，输出门&lt;/p>
+&lt;p>&lt;strong>(1) 遗忘门&lt;/strong>&lt;br>
+用于控制旧记忆还需要保留多少&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198328277.png"
+width="1234"
+height="261"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796198328277_hu3156232714737421860.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796198328277_hu3458690638047461995.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796198328277"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198328277.png"
+>
+&lt;/p>
+&lt;p>$f_t$ 也就是控制了每个旧记忆的强度&lt;/p>
+&lt;p>&lt;strong>(2) 候选记忆&lt;/strong>&lt;br>
+哪些新记忆需要放到细胞态中进行更长期的记忆&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198466417.png"
+width="496"
+height="184"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796198466417_hu14856573032438824590.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796198466417_hu14751623178662950286.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796198466417"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198466417.png"
+>
+&lt;/p>
+&lt;blockquote>
+&lt;p>注意这里使用的是tanh，输出是-1到1的区间，可以保留更多信息，&lt;br>
+而sigmoid的输出全为正数，会损失信息，用于控制强度&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;strong>(3) 输入门&lt;/strong>&lt;br>
+用于候选记忆中每个记忆的强度&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198576224.png"
+width="566"
+height="191"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796198576224_hu3923927112986980784.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796198576224_hu6136903600203316452.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796198576224"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198576224.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198598418.png"
+width="1185"
+height="133"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796198598418_hu11998996356565800047.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796198598418_hu18105946369169943705.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796198598418"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198598418.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>(4) 输出门&lt;/strong>&lt;br>
+经过上面的步骤得到了新的细胞态&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198659546.png"
+width="1165"
+height="206"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796198659546_hu11816579945324190243.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796198659546_hu10759238672617874883.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796198659546"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198659546.png"
+>
+&lt;/p>
+&lt;blockquote>
+&lt;p>注意这里使用的是加分，真是这个加法解决了RNN的连乘问题&lt;/p>
+&lt;/blockquote>
+&lt;p>输出门的作用就是控制当前在记忆中要暴露的信息&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198759975.png"
+width="1248"
+height="257"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796198759975_hu4959757685088298958.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796198759975_hu1803152966644194522.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796198759975"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796198759975.png"
+>
+&lt;/p>
+&lt;h2 id="4-gru">&lt;a href="#4-gru" class="header-anchor">&lt;/a>4. GRU
+&lt;/h2>&lt;p>Gated Recurrent Unit&lt;br>
+门控循环单元&lt;br>
+使用更少的门完成相似目标&lt;br>
+不再单独维护细胞状态，而是统一放在h中&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796217668355.png"
+width="918"
+height="548"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796217668355_hu8609838577828410969.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796217668355_hu14421705690893541066.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796217668355"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796217668355.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>重置门&lt;/strong>&lt;br>
+影响候选状态如何生成，影响更新门的作用&lt;/p>
+&lt;p>&lt;strong>更新门&lt;/strong>&lt;br>
+分配$h_{t-1}$和$h_t​$的比例&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/020/assets/1796217915162.png"
+width="1668"
+height="660"
+srcset="https://morningCPU.github.io/blog/blog/p/020/assets/1796217915162_hu10196924590565661752.png 480w, https://morningCPU.github.io/blog/blog/p/020/assets/1796217915162_hu10695110298902472351.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796217915162"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/020/assets/1796217915162.png"
+>
+&lt;/p></description></item><item><title>深度学习-RNN</title><link>https://morningCPU.github.io/blog/p/019/</link><pubDate>Tue, 01 Dec 2026 21:34:10 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/019/</guid><description>&lt;h1 id="深度学习-rnn">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-rnn" class="header-anchor">&lt;/a>深度学习-RNN
+&lt;/h1>&lt;h2 id="1-解决的问题">&lt;a href="#1-%e8%a7%a3%e5%86%b3%e7%9a%84%e9%97%ae%e9%a2%98" class="header-anchor">&lt;/a>1. 解决的问题
+&lt;/h2>&lt;p>Embedding解决了词向量化的问题&lt;br>
+但是句子的理解仍然是问题&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/019/assets/1796132150512.png"
+width="1596"
+height="283"
+srcset="https://morningCPU.github.io/blog/blog/p/019/assets/1796132150512_hu16416520832532513326.png 480w, https://morningCPU.github.io/blog/blog/p/019/assets/1796132150512_hu11402122739631052695.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796132150512"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/019/assets/1796132150512.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>这就需要词序和上下文&lt;/strong>&lt;/p>
+&lt;h2 id="2-fnn">&lt;a href="#2-fnn" class="header-anchor">&lt;/a>2. FNN
+&lt;/h2>&lt;p>前馈神经网络&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/019/assets/1796132306210.png"
+width="1181"
+height="203"
+srcset="https://morningCPU.github.io/blog/blog/p/019/assets/1796132306210_hu17497795587993470878.png 480w, https://morningCPU.github.io/blog/blog/p/019/assets/1796132306210_hu13317807993489267814.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796132306210"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/019/assets/1796132306210.png"
+>
+&lt;/p>
+&lt;p>这种结构不适合处理自然语言序列&lt;/p>
+&lt;p>&lt;strong>原因&lt;/strong>：&lt;/p>
+&lt;p>&lt;strong>(1) 无法建模前后依赖&lt;/strong>&lt;/p>
+&lt;p>一个序列中的内容存在前后依赖，一个词的含义往往要结合前文才能够确定&lt;/p>
+&lt;p>&lt;strong>(2) 变长序列难以对齐固定输入&lt;/strong>&lt;/p>
+&lt;p>一个序列长短不一，如果进行阶段可能会丢失信息，补齐又有空位的浪费，并且可能引入噪声&lt;/p>
+&lt;h2 id="3-rnn">&lt;a href="#3-rnn" class="header-anchor">&lt;/a>3. RNN
+&lt;/h2>&lt;h3 id="31-主要流程">&lt;a href="#31-%e4%b8%bb%e8%a6%81%e6%b5%81%e7%a8%8b" class="header-anchor">&lt;/a>3.1 主要流程
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/019/assets/1796132635375.png"
+width="1608"
+height="461"
+srcset="https://morningCPU.github.io/blog/blog/p/019/assets/1796132635375_hu15981765278501217109.png 480w, https://morningCPU.github.io/blog/blog/p/019/assets/1796132635375_hu10419233382948412719.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796132635375"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/019/assets/1796132635375.png"
+>
+&lt;/p>
+&lt;h3 id="32-rnn-layer">&lt;a href="#32-rnn-layer" class="header-anchor">&lt;/a>3.2 RNN Layer
+&lt;/h3>&lt;p>同一个Cell沿序列循环调用&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/019/assets/1796134421233.png"
+width="1071"
+height="217"
+srcset="https://morningCPU.github.io/blog/blog/p/019/assets/1796134421233_hu8541669372583531977.png 480w, https://morningCPU.github.io/blog/blog/p/019/assets/1796134421233_hu11591031693754703682.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796134421233"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/019/assets/1796134421233.png"
+>
+&lt;/p>
+&lt;p>上面其实是同一个RNN的重复使用&lt;br>
+序列有多长，就循环多少次&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/019/assets/1796195943488.png"
+width="871"
+height="342"
+srcset="https://morningCPU.github.io/blog/blog/p/019/assets/1796195943488_hu17071551200062387267.png 480w, https://morningCPU.github.io/blog/blog/p/019/assets/1796195943488_hu7650369003558915932.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796195943488"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/019/assets/1796195943488.png"
+>
+&lt;/p>
+&lt;h2 id="4-任务分类">&lt;a href="#4-%e4%bb%bb%e5%8a%a1%e5%88%86%e7%b1%bb" class="header-anchor">&lt;/a>4. 任务分类
+&lt;/h2>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/019/assets/1796196050391.png"
+width="1789"
+height="827"
+srcset="https://morningCPU.github.io/blog/blog/p/019/assets/1796196050391_hu13908024919579088895.png 480w, https://morningCPU.github.io/blog/blog/p/019/assets/1796196050391_hu7161364271163375093.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796196050391"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/019/assets/1796196050391.png"
+>
+&lt;/p>
+&lt;h2 id="5-完整流程">&lt;a href="#5-%e5%ae%8c%e6%95%b4%e6%b5%81%e7%a8%8b" class="header-anchor">&lt;/a>5. 完整流程
+&lt;/h2>&lt;ol>
+&lt;li>读取语料&lt;/li>
+&lt;li>建立词表&lt;/li>
+&lt;li>做训练对&lt;/li>
+&lt;/ol>
+&lt;blockquote>
+&lt;p>把每个batch的输入域目标错开一位&lt;br>
+&lt;code>&amp;lt;PAD&amp;gt;&lt;/code> 进行补齐&lt;br>
+&lt;code>&amp;lt;UNK&amp;gt;&lt;/code> 代表没有&lt;br>
+&lt;code>&amp;lt;EOS&amp;gt;&lt;/code> 代表结束&lt;/p>
+&lt;/blockquote>
+&lt;ol>
+&lt;li>定义模型&lt;/li>
+&lt;li>进行训练&lt;/li>
+&lt;li>进行训练&lt;/li>
+&lt;/ol>
+&lt;h2 id="6-问题">&lt;a href="#6-%e9%97%ae%e9%a2%98" class="header-anchor">&lt;/a>6. 问题
+&lt;/h2>&lt;p>隐藏态的维度是固定的&lt;br>
+不管序列多长，RNN每一步都要把当前输入和全部过去重新压缩进同一个固定维度的隐藏状态里&lt;br>
+序列越长压缩比越大&lt;br>
+当序列太长了，早期信息容易被后续输入覆盖&lt;/p>
+&lt;p>&lt;strong>1.长信息难以保存&lt;/strong>&lt;br>
+&lt;strong>2.梯度消失或爆炸问题&lt;/strong>&lt;br>
+&lt;strong>3.同一个序列要串行处理效率低&lt;/strong>&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/019/assets/1796197040019.png"
+width="1681"
+height="713"
+srcset="https://morningCPU.github.io/blog/blog/p/019/assets/1796197040019_hu9517556824654504468.png 480w, https://morningCPU.github.io/blog/blog/p/019/assets/1796197040019_hu5234302698757047312.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796197040019"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/019/assets/1796197040019.png"
+>
+&lt;/p></description></item><item><title>深度学习-NLP概述</title><link>https://morningCPU.github.io/blog/p/018/</link><pubDate>Sun, 29 Nov 2026 22:02:26 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/018/</guid><description>&lt;h1 id="nlp概述">&lt;a href="#nlp%e6%a6%82%e8%bf%b0" class="header-anchor">&lt;/a>NLP概述
+&lt;/h1>&lt;h2 id="1-nlp概念">&lt;a href="#1-nlp%e6%a6%82%e5%bf%b5" class="header-anchor">&lt;/a>1. NLP概念
+&lt;/h2>&lt;p>NLP Natural Language Processiong 自然语言处理&lt;br>
+让计算机理解、处理、生成和使用人类语言&lt;/p>
+&lt;blockquote>
+&lt;p>机器翻译、情感分析、信息抽取、文本生成&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="2-发展过程">&lt;a href="#2-%e5%8f%91%e5%b1%95%e8%bf%87%e7%a8%8b" class="header-anchor">&lt;/a>2. 发展过程
+&lt;/h2>&lt;ul>
+&lt;li>符号时代&lt;br>
+形式化程序化语言&lt;/li>
+&lt;li>统计时代&lt;br>
+学习规律&lt;/li>
+&lt;li>分布假说&lt;br>
+Embedding,向量表示&lt;/li>
+&lt;li>序列化&lt;br>
+RNN&lt;/li>
+&lt;li>记忆&lt;br>
+LSTM&lt;/li>
+&lt;li>Encoder-Decoder&lt;/li>
+&lt;li>Attention&lt;/li>
+&lt;li>Transformet&lt;br>
+self attention&lt;/li>
+&lt;li>预训练+微调&lt;/li>
+&lt;li>预测下一个词&lt;/li>
+&lt;/ul>
+&lt;h2 id="3-embedding">&lt;a href="#3-embedding" class="header-anchor">&lt;/a>3. Embedding
+&lt;/h2>&lt;p>把符号(比如一个词)变成可以处理、比较、学习的数字表示&lt;/p>
+&lt;p>&lt;strong>直接把每一个符号都用一个数字表示可以吗&lt;/strong>&lt;/p>
+&lt;blockquote>
+&lt;p>不可以&lt;br>
+这样的话每个符号之间就有了可能没有事实依据的数值大小表示，让模型错误学习大小和距离&lt;br>
+但是可以仅仅作为索引表示，也就是 &lt;strong>onehot&lt;/strong>&lt;/p>
+&lt;/blockquote>
+&lt;h3 id="31-one-hot-encoding">&lt;a href="#31-one-hot-encoding" class="header-anchor">&lt;/a>3.1 One-Hot Encoding
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/018/assets/1796126240395.png"
+width="830"
+height="343"
+srcset="https://morningCPU.github.io/blog/blog/p/018/assets/1796126240395_hu10145913185101516213.png 480w, https://morningCPU.github.io/blog/blog/p/018/assets/1796126240395_hu2322502341637901175.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796126240395"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/018/assets/1796126240395.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>问题&lt;/strong>：&lt;/p>
+&lt;p>One-Hot编码是非常稀疏的&lt;/p>
+&lt;p>One-Hot编码都是正交的，虽然消除了不同词之间的联系，但是也没有办法表示词语之间的亲近远离关系&lt;/p>
+&lt;h3 id="32-分布式假设">&lt;a href="#32-%e5%88%86%e5%b8%83%e5%bc%8f%e5%81%87%e8%ae%be" class="header-anchor">&lt;/a>3.2 分布式假设
+&lt;/h3>&lt;p>语义来自上下文，而不是单个位置&lt;/p>
+&lt;p>一个词的含义，可以通过它经常出现的上下文来理解，意思上相近的词上下文也相似&lt;/p>
+&lt;p>所以我们可以把上下文中的相似性转化为向量空间中的接近关系&lt;/p>
+&lt;h3 id="33-共现矩阵">&lt;a href="#33-%e5%85%b1%e7%8e%b0%e7%9f%a9%e9%98%b5" class="header-anchor">&lt;/a>3.3 共现矩阵
+&lt;/h3>&lt;p>统计一个词和哪些上下文经常出现在同一个窗口中&lt;br>
+每行是一个词，每列是一个上下文词，格子里面是它们共同出现的频率&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/018/assets/1796126709629.png"
+width="1686"
+height="274"
+srcset="https://morningCPU.github.io/blog/blog/p/018/assets/1796126709629_hu12473617854642111766.png 480w, https://morningCPU.github.io/blog/blog/p/018/assets/1796126709629_hu5443324345115212495.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1796126709629"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/018/assets/1796126709629.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>缺点&lt;/strong>：&lt;/p>
+&lt;p>1.规模过大&lt;br>
+2.泛化能力有限，低频词的行向量不稳定，可能有些词没有在表里&lt;/p>
+&lt;h3 id="34-embedding">&lt;a href="#34-embedding" class="header-anchor">&lt;/a>3.4 Embedding
+&lt;/h3>&lt;p>考虑上下文的基础上，将词压缩成低维、密集、可学习的连续坐标&lt;/p>
+&lt;p>主要思想就是&lt;strong>把离散的词放进连续空间&lt;/strong>&lt;/p>
+&lt;p>向量空间的一个向量就代表有这个上下文语义的词，同时可以实现将语义关系藏在词与词的位置关系中&lt;/p>
+&lt;h3 id="35-word2vec">&lt;a href="#35-word2vec" class="header-anchor">&lt;/a>3.5 Word2Vec
+&lt;/h3>&lt;p>构建一个模型学习将词变成词向量&lt;br>
+反复根据上下文预测，用误差调整向量，相似上下文的词逐渐靠近&lt;/p>
+&lt;p>&lt;strong>(1) CBOW&lt;/strong>&lt;br>
+Continuous Bag-Of-Words&lt;br>
+连续词袋法&lt;br>
+用上下文共同猜中心词&lt;/p>
+&lt;blockquote>
+&lt;p>比如对于：&lt;br>
+我 今天 想 吃 苹果&lt;br>
+设置窗口大小为2，即给中心词的左右两个词&lt;br>
+中心词设置为：想，则上下文为：我、今天、吃、苹果&lt;br>
+输出：我、今天、吃、苹果&lt;br>
+想要输出：想&lt;/p>
+&lt;/blockquote>
+&lt;p>具体的实现是，取出上下文词向量，求平均，得到一个上下文表示，通过它预测中心词&lt;/p>
+&lt;blockquote>
+&lt;p>完整流程：&lt;/p>
+&lt;p>滑动窗口取上下文，合并上下文向量，预测中心词，预测错了便进行反向传播&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;strong>(2) Skip-Gram&lt;/strong>&lt;/p>
+&lt;p>先取出中心词向量，再用它分别预测窗口里的每个上下文词&lt;br>
+对低频词更加友好&lt;/p></description></item><item><title>深度学习-残差连接</title><link>https://morningCPU.github.io/blog/p/017/</link><pubDate>Sun, 29 Nov 2026 20:23:22 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/017/</guid><description>&lt;h1 id="深度学习-残差连接">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e6%ae%8b%e5%b7%ae%e8%bf%9e%e6%8e%a5" class="header-anchor">&lt;/a>深度学习-残差连接
+&lt;/h1>&lt;h2 id="1-存在问题">&lt;a href="#1-%e5%ad%98%e5%9c%a8%e9%97%ae%e9%a2%98" class="header-anchor">&lt;/a>1. 存在问题
+&lt;/h2>&lt;p>CNN在高深度的表现反而没有低深度的表现好&lt;/p>
+&lt;blockquote>
+&lt;p>照理来说只有不做事情，让输出等于输入，结果不至于变差&lt;br>
+但是对于神经网络的多层堆叠来说，让训练什么都不做是非常困难的，到后面就很容易产生错误&lt;/p>
+&lt;/blockquote>
+&lt;p>但是让模型学习到让一层的权重为0比学会让输出等于输入这种恒等映射更加简单&lt;br>
+这就是残差连接的主要思想，学习如何补充差距，让模型的学习更加简单&lt;/p>
+&lt;h2 id="2-残差">&lt;a href="#2-%e6%ae%8b%e5%b7%ae" class="header-anchor">&lt;/a>2. 残差
+&lt;/h2>&lt;p>真实值与预测值之间的差距&lt;br>
+&lt;/p>
+$$
+r = y - \hat{y}
+$$
+&lt;p>&lt;br>
+有点Boosting的感觉&lt;/p>
+&lt;p>使用的话就是直接在神经元的输出后再加一个前面的值，用h(x)=f(x)+x当做最终的一个输出，这个神经元学习的就是f(x) = h(x)-x 这个残差&lt;br>
+如果想要保持一个恒等映射的话，也就是h(x)=x，那只要让f(x)=0就好了，学习这个比学习一个恒等映射要简单&lt;/p>
+&lt;blockquote>
+&lt;p>为什么这样的学习会更简单呢&lt;br>
+这是因为让 h(x)=x 与让 f(x)=0 要训练的层数是不一样的&lt;br>
+对于h(x)来说，这包含了前面的很多层，要让这些层配合着能够实现&lt;br>
+而f(x)只是考虑当前层，让当前层能够为0就好了，要简单很多，根本不要考虑这么多，要变为0的话直接把这一层的所有权重变为0就好了&lt;/p>
+&lt;/blockquote>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/017/assets/1795957504576.png"
+width="1745"
+height="764"
+srcset="https://morningCPU.github.io/blog/blog/p/017/assets/1795957504576_hu17444056922127670682.png 480w, https://morningCPU.github.io/blog/blog/p/017/assets/1795957504576_hu7554632686650276381.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795957504576"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/017/assets/1795957504576.png"
+>
+&lt;/p>
+&lt;p>在stage的第一个残差块进行池化&lt;/p>
+&lt;h2 id="3-basicblock">&lt;a href="#3-basicblock" class="header-anchor">&lt;/a>3. BasicBlock
+&lt;/h2>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/017/assets/1795959643693.png"
+width="1755"
+height="355"
+srcset="https://morningCPU.github.io/blog/blog/p/017/assets/1795959643693_hu5816426631025289165.png 480w, https://morningCPU.github.io/blog/blog/p/017/assets/1795959643693_hu14809384744025972547.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795959643693"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/017/assets/1795959643693.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/017/assets/1795959757897.png"
+width="1632"
+height="585"
+srcset="https://morningCPU.github.io/blog/blog/p/017/assets/1795959757897_hu2796633660425334755.png 480w, https://morningCPU.github.io/blog/blog/p/017/assets/1795959757897_hu6340882566254092833.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795959757897"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/017/assets/1795959757897.png"
+>
+&lt;/p>
+&lt;h2 id="4-bottleneck">&lt;a href="#4-bottleneck" class="header-anchor">&lt;/a>4. Bottleneck
+&lt;/h2>&lt;p>让运算量变小，主要就是使用1*1卷积进行降低通道数，再使用1*1卷积恢复&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/017/assets/1795959933626.png"
+width="1755"
+height="780"
+srcset="https://morningCPU.github.io/blog/blog/p/017/assets/1795959933626_hu15235688757424781704.png 480w, https://morningCPU.github.io/blog/blog/p/017/assets/1795959933626_hu2511595123483899830.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795959933626"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/017/assets/1795959933626.png"
+>
+&lt;/p>
+&lt;h2 id="5-gap">&lt;a href="#5-gap" class="header-anchor">&lt;/a>5. GAP
+&lt;/h2>&lt;p>Global Average Pooling 全局平均池化&lt;/p>
+&lt;p>按通道算平均&lt;/p></description></item><item><title>深度学习-CNN</title><link>https://morningCPU.github.io/blog/p/016/</link><pubDate>Sun, 29 Nov 2026 16:00:41 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/016/</guid><description>&lt;h1 id="深度学习-cnn">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-cnn" class="header-anchor">&lt;/a>深度学习-CNN
+&lt;/h1>&lt;h2 id="1-计算机视觉">&lt;a href="#1-%e8%ae%a1%e7%ae%97%e6%9c%ba%e8%a7%86%e8%a7%89" class="header-anchor">&lt;/a>1. 计算机视觉
+&lt;/h2>&lt;p>CV，核心是从原始数据中提取有意义的信息，更具泛化能力&lt;/p>
+&lt;h2 id="2-问题">&lt;a href="#2-%e9%97%ae%e9%a2%98" class="header-anchor">&lt;/a>2. 问题
+&lt;/h2>&lt;p>如果用MLP用于图像的训练的话，有以下的问题：&lt;br>
+1.参数量太大&lt;br>
+2.数据有限就容易过拟合&lt;br>
+3.空间信息无法学习（局部相关性，平移等变性，层次结构）&lt;/p>
+&lt;h2 id="3-图像的特点">&lt;a href="#3-%e5%9b%be%e5%83%8f%e7%9a%84%e7%89%b9%e7%82%b9" class="header-anchor">&lt;/a>3. 图像的特点
+&lt;/h2>&lt;p>&lt;strong>局部相关性&lt;/strong>&lt;br>
+一个像素的含义，主要由它周围的像素共同决定，而不是由整张图中距离远的像素决定&lt;/p>
+&lt;p>&lt;strong>平移等变性&lt;/strong>&lt;br>
+同一个东西在不同地方应当是一样的&lt;/p>
+&lt;p>&lt;strong>层次结构&lt;/strong>&lt;br>
+图像中的高级语义通常不是直接从单个像素产生，而是由底层视觉模式逐级组合而来&lt;br>
+底层特征简单通用，高层特征复杂专用&lt;/p>
+&lt;blockquote>
+&lt;p>像素 ， 边缘 ， 纹理 ， 部件 ， 物体&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="4-cnn的核心思路">&lt;a href="#4-cnn%e7%9a%84%e6%a0%b8%e5%bf%83%e6%80%9d%e8%b7%af" class="header-anchor">&lt;/a>4. CNN的核心思路
+&lt;/h2>&lt;p>先看局部，再看整体&lt;/p>
+&lt;h2 id="5-卷积">&lt;a href="#5-%e5%8d%b7%e7%a7%af" class="header-anchor">&lt;/a>5. 卷积
+&lt;/h2>&lt;p>用同一个小窗口扫描整张图得到特征图&lt;/p>
+&lt;p>这个小窗口就是卷积核，每一种卷积核代表了一种特征，通过卷积核进行卷积操作，可以得到特征值，特征值越高就代表越符合这个特征，整张图扫描完就可以得到特征图，从而从特征图中可以看出对于这个特征一整张图中哪里存在&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/016/assets/1795940254184.png"
+width="886"
+height="506"
+srcset="https://morningCPU.github.io/blog/blog/p/016/assets/1795940254184_hu2431614344410695185.png 480w, https://morningCPU.github.io/blog/blog/p/016/assets/1795940254184_hu10591743946295402428.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795940254184"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/016/assets/1795940254184.png"
+>
+&lt;/p>
+&lt;p>这种操作正好满足了图像的局部性和平移等变性&lt;/p>
+&lt;p>&lt;strong>局部性&lt;/strong>&lt;br>
+一个卷积核就是一个局部感受野&lt;/p>
+&lt;p>&lt;strong>平移等变性&lt;/strong>&lt;br>
+参数共享，一个卷积核的扫描就识别同一个特征&lt;/p>
+&lt;p>卷积输出大小 = （输入大小 - 卷积核大小）/ 步幅 + 1&lt;/p>
+&lt;h2 id="6-cnn的整体结构">&lt;a href="#6-cnn%e7%9a%84%e6%95%b4%e4%bd%93%e7%bb%93%e6%9e%84" class="header-anchor">&lt;/a>6. CNN的整体结构
+&lt;/h2>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/016/assets/1795941064677.png"
+width="1897"
+height="860"
+srcset="https://morningCPU.github.io/blog/blog/p/016/assets/1795941064677_hu1013112926069606957.png 480w, https://morningCPU.github.io/blog/blog/p/016/assets/1795941064677_hu55026784602832317.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795941064677"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/016/assets/1795941064677.png"
+>
+&lt;/p>
+&lt;p>主要分为两个大的部分&lt;br>
+&lt;strong>特征提取器&lt;/strong> 和 &lt;strong>分类器&lt;/strong>&lt;br>
+特征提取器对特征不断进行提取与融合，得到最终的特征图&lt;br>
+费力气对最终的特征图进行全连接得到分类输出&lt;/p>
+&lt;h2 id="7-卷积参数">&lt;a href="#7-%e5%8d%b7%e7%a7%af%e5%8f%82%e6%95%b0" class="header-anchor">&lt;/a>7. 卷积参数
+&lt;/h2>&lt;p>&lt;strong>kernel size&lt;/strong>&lt;br>
+卷积核大小，控制每次的感受野大小&lt;/p>
+&lt;p>&lt;strong>stride&lt;/strong>&lt;br>
+步幅&lt;/p>
+&lt;p>&lt;strong>padding&lt;/strong>&lt;br>
+边框填充，一般补0&lt;br>
+3*3卷积核填充1就可以保证图形卷积后大小不变&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/016/assets/1795942320237.png"
+width="1547"
+height="410"
+srcset="https://morningCPU.github.io/blog/blog/p/016/assets/1795942320237_hu16335109080600494540.png 480w, https://morningCPU.github.io/blog/blog/p/016/assets/1795942320237_hu15431164310858378286.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795942320237"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/016/assets/1795942320237.png"
+>
+&lt;/p>
+&lt;p>一个卷积核卷积之后只会得到一个特征图&lt;/p>
+&lt;blockquote>
+&lt;p>对于RGB图像来说有三个通道，那卷积核就是三通道的，但是得到的特征图并不是三通道的而是单通道的，会同位置相加再加上偏置整合三个通道&lt;/p>
+&lt;/blockquote>
+&lt;p>参数量计算，一层卷积&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/016/assets/1795942723964.png"
+width="1535"
+height="186"
+srcset="https://morningCPU.github.io/blog/blog/p/016/assets/1795942723964_hu14194001898978976286.png 480w, https://morningCPU.github.io/blog/blog/p/016/assets/1795942723964_hu5640980842369414713.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795942723964"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/016/assets/1795942723964.png"
+>
+&lt;/p>
+&lt;h2 id="8-池化层">&lt;a href="#8-%e6%b1%a0%e5%8c%96%e5%b1%82" class="header-anchor">&lt;/a>8. 池化层
+&lt;/h2>&lt;p>降低分辨率&lt;br>
+其实就是使用特殊的卷积核进行步长卷积(步幅不为1)&lt;br>
+最常见的是最大池化(卷积核的运算结果是最大值)&lt;/p>
+&lt;p>&lt;strong>作用&lt;/strong>：&lt;br>
+扩大感受野&lt;br>
+相当于将更大范围的一个图像压缩到一个更小的范围，那么相同大小的一个卷积核就可以看到更多信息&lt;br>
+让卷积能够学习到更加全面的信息，对前面的特征能够进行组合学习，从而学习到更高层的信息&lt;/p>
+&lt;h2 id="9-flatten与全连接">&lt;a href="#9-flatten%e4%b8%8e%e5%85%a8%e8%bf%9e%e6%8e%a5" class="header-anchor">&lt;/a>9. Flatten与全连接
+&lt;/h2>&lt;p>Flatten : 把特征图拉成一维向量&lt;br>
+Linear : 全连接，映射到类别数维度&lt;br>
+Softmax : 转为概率分布&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/016/assets/1795954914540.png"
+width="1098"
+height="360"
+srcset="https://morningCPU.github.io/blog/blog/p/016/assets/1795954914540_hu3598459048091444096.png 480w, https://morningCPU.github.io/blog/blog/p/016/assets/1795954914540_hu6785103909814640090.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795954914540"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/016/assets/1795954914540.png"
+>
+&lt;/p></description></item><item><title>深度学习-基础知识汇总</title><link>https://morningCPU.github.io/blog/p/015/</link><pubDate>Sun, 29 Nov 2026 12:02:57 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/015/</guid><description>&lt;h1 id="深度学习-基础知识汇总">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e5%9f%ba%e7%a1%80%e7%9f%a5%e8%af%86%e6%b1%87%e6%80%bb" class="header-anchor">&lt;/a>深度学习-基础知识汇总
+&lt;/h1>&lt;p>从一个模型训练的流程来看：&lt;/p>
+&lt;ol>
+&lt;li>选择模型&lt;/li>
+&lt;li>参数初始化&lt;/li>
+&lt;li>前向传播&lt;/li>
+&lt;li>算损失&lt;/li>
+&lt;li>反向传播&lt;/li>
+&lt;li>梯度下降&lt;/li>
+&lt;li>迭代&lt;/li>
+&lt;li>得到模型&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>参数初始化中&lt;/strong> ： 参数的初始化方法&lt;/p>
+&lt;p>0,1，常数不行&lt;br>
+在正态分布里面取参数的初始值&lt;br>
+保证稳定性要乘个1/in保证&lt;br>
+有了Xavier,&lt;br>
+但是后面出来了ReLU这种不对称的&lt;br>
+就有了Kaiming初始化&lt;/p>
+&lt;p>&lt;strong>前向传播、算损失中&lt;/strong>：有几个部分：1.激活函数，2.归一化，3.不同的损失函数，3.正则化&lt;/p>
+&lt;p>&lt;strong>反向传播中&lt;/strong>：反向传播的计算&lt;/p>
+&lt;p>&lt;strong>梯度下降中&lt;/strong>：不同的优化器，学习率的调整&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/015/assets/1795938396015.png"
+width="2139"
+height="1181"
+srcset="https://morningCPU.github.io/blog/blog/p/015/assets/1795938396015_hu9094268351636265317.png 480w, https://morningCPU.github.io/blog/blog/p/015/assets/1795938396015_hu16798281697577505405.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795938396015"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/015/assets/1795938396015.png"
+>
+&lt;/p></description></item><item><title>深度学习-正则化</title><link>https://morningCPU.github.io/blog/p/014/</link><pubDate>Sun, 29 Nov 2026 11:17:00 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/014/</guid><description>&lt;h1 id="深度学习-正则化">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e6%ad%a3%e5%88%99%e5%8c%96" class="header-anchor">&lt;/a>深度学习-正则化
+&lt;/h1>&lt;h2 id="1-目的">&lt;a href="#1-%e7%9b%ae%e7%9a%84" class="header-anchor">&lt;/a>1. 目的
+&lt;/h2>&lt;p>防止过拟合&lt;/p>
+&lt;h2 id="2-过拟合的判断">&lt;a href="#2-%e8%bf%87%e6%8b%9f%e5%90%88%e7%9a%84%e5%88%a4%e6%96%ad" class="header-anchor">&lt;/a>2. 过拟合的判断
+&lt;/h2>&lt;p>过拟合的本质就是模型的容量或者说学习能力/参数数量超过了任务所需的复杂度，多出来的学习能力就会去学习数据中的噪声&lt;/p>
+&lt;p>主要是根据训练集和验证集的差别进行判断&lt;/p>
+&lt;ol>
+&lt;li>Loss曲线分叉&lt;br>
+训练集的Loss持续下降，而验证集的Loss在后期升高&lt;/li>
+&lt;li>准确率差距大&lt;br>
+训练集的准确率远高于验证集的准确率&lt;/li>
+&lt;/ol>
+&lt;h2 id="3-正则化方法">&lt;a href="#3-%e6%ad%a3%e5%88%99%e5%8c%96%e6%96%b9%e6%b3%95" class="header-anchor">&lt;/a>3. 正则化方法
+&lt;/h2>&lt;h3 id="31-l1与l2正则化">&lt;a href="#31-l1%e4%b8%8el2%e6%ad%a3%e5%88%99%e5%8c%96" class="header-anchor">&lt;/a>3.1 L1与L2正则化
+&lt;/h3>&lt;p>L1绝对值，L2平方&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/014/assets/1795923045382.png"
+width="1655"
+height="115"
+srcset="https://morningCPU.github.io/blog/blog/p/014/assets/1795923045382_hu13689408391150357169.png 480w, https://morningCPU.github.io/blog/blog/p/014/assets/1795923045382_hu2389563655973570731.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795923045382"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/014/assets/1795923045382.png"
+>
+&lt;/p>
+&lt;p>核心思想就是对参数进行惩罚，使模型倾向于选择参数值更小的权重&lt;/p>
+&lt;p>L1与L2的主要区别就是L1会使某些权重直接变成0，能够起到选择参数的作用。而L2只是让权重趋向于0&lt;/p>
+&lt;h3 id="32-weight-decay">&lt;a href="#32-weight-decay" class="header-anchor">&lt;/a>3.2 Weight Decay
+&lt;/h3>&lt;p>权重衰减&lt;/p>
+&lt;p>每次梯度更新时，强制让权重乘以一个略小于1的因子&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/014/assets/1795923277875.png"
+width="1636"
+height="213"
+srcset="https://morningCPU.github.io/blog/blog/p/014/assets/1795923277875_hu7770840971592266501.png 480w, https://morningCPU.github.io/blog/blog/p/014/assets/1795923277875_hu14418906702475778606.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795923277875"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/014/assets/1795923277875.png"
+>
+&lt;/p>
+&lt;p>在标准SGD下，L2正则化和权重衰减在数学上完全等价&lt;/p>
+&lt;h3 id="33-dropout">&lt;a href="#33-dropout" class="header-anchor">&lt;/a>3.3 Dropout
+&lt;/h3>&lt;p>随机关闭神经元&lt;br>
+每次前向传播以一定概率随机将部分神经元的输出置0&lt;/p>
+&lt;p>但是有一个问题：&lt;/p>
+&lt;p>用于训练的话并不会关闭神经元，如果关闭的概率是p，这样的话训练时每一个神经元的输出其实就相当于推测时的1-p倍，变小了&lt;/p>
+&lt;p>可能会想，模型学习的不是分布规律吗，这样的话这个都是一同缩小关系应该不大啊&lt;br>
+这要考虑到激活函数的影响，不同数值大小在激活函数上的输出不同，这样就会影响了&lt;/p>
+&lt;p>&lt;strong>解决方法&lt;/strong>：&lt;/p>
+&lt;p>在前向传播时，丢弃的同时，将剩余神经元的输出除以1-p，就变大了&lt;/p>
+&lt;p>&lt;strong>Dropout的不同的层会有相应号的取值&lt;/strong>&lt;/p>
+&lt;p>输入层：0.1到0.2 ， 避免丢弃了过多的输入信息&lt;/p>
+&lt;p>隐藏层：0.5 ， 重点使用的地方&lt;/p>
+&lt;p>Transformer : 0.1&lt;/p>
+&lt;p>CNN : &lt;strong>不推荐使用&lt;/strong>&lt;/p>
+&lt;h3 id="34-early-stopping">&lt;a href="#34-early-stopping" class="header-anchor">&lt;/a>3.4 Early Stopping
+&lt;/h3>&lt;p>早停&lt;/p>
+&lt;p>在验证集在连续若干个epoch都没有改善的情况下就停止训练并回退&lt;/p>
+&lt;h3 id="35-数据增强">&lt;a href="#35-%e6%95%b0%e6%8d%ae%e5%a2%9e%e5%bc%ba" class="header-anchor">&lt;/a>3.5 数据增强
+&lt;/h3>&lt;p>扩大训练数据的复杂度，让模型的学习能力能够得到充分使用，不至于剩余而去学习噪声&lt;/p>
+&lt;blockquote>
+&lt;p>翻转，裁剪，旋转，颜色抖动&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="4-通用使用">&lt;a href="#4-%e9%80%9a%e7%94%a8%e4%bd%bf%e7%94%a8" class="header-anchor">&lt;/a>4. 通用使用
+&lt;/h2>&lt;p>AdamW + Dropout + 数据增强 + Early Stopping&lt;/p></description></item><item><title>深度学习-归一化</title><link>https://morningCPU.github.io/blog/p/013/</link><pubDate>Sat, 28 Nov 2026 21:15:09 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/013/</guid><description>&lt;h2 id="深度学习-归一化">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e5%bd%92%e4%b8%80%e5%8c%96" class="header-anchor">&lt;/a>深度学习-归一化
+&lt;/h2>&lt;h2 id="1-作用">&lt;a href="#1-%e4%bd%9c%e7%94%a8" class="header-anchor">&lt;/a>1. 作用
+&lt;/h2>&lt;p>一个合理的初始化知识让第一层的训练合理，但是模型后的话，权重在更新，激活分布也在漂移，不能够保证下面的训练也是稳定的&lt;/p>
+&lt;h2 id="2-实现">&lt;a href="#2-%e5%ae%9e%e7%8e%b0" class="header-anchor">&lt;/a>2. 实现
+&lt;/h2>&lt;p>归一化的作用就是把数据的均值拉回0，标准差拉回1&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/013/assets/1795872670306.png"
+width="1593"
+height="147"
+srcset="https://morningCPU.github.io/blog/blog/p/013/assets/1795872670306_hu449372775894168144.png 480w, https://morningCPU.github.io/blog/blog/p/013/assets/1795872670306_hu2470499032291023919.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795872670306"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/013/assets/1795872670306.png"
+>
+&lt;/p>
+&lt;p>要注意，这个公式在统计学里面其实是叫标准化&lt;br>
+统计学里面的归一化其实是把数值的区间 $min-max$ 放到 0-1&lt;br>
+但是深度学习里面的归一化(Normalization)就是统计学里面的标准化了(论文都这么说)&lt;/p>
+&lt;h2 id="3-批归一化">&lt;a href="#3-%e6%89%b9%e5%bd%92%e4%b8%80%e5%8c%96" class="header-anchor">&lt;/a>3. 批归一化
+&lt;/h2>&lt;p>BN Batch Normalization&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/013/assets/1795873387864.png"
+width="1643"
+height="289"
+srcset="https://morningCPU.github.io/blog/blog/p/013/assets/1795873387864_hu180893757958024452.png 480w, https://morningCPU.github.io/blog/blog/p/013/assets/1795873387864_hu14002389883309297994.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795873387864"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/013/assets/1795873387864.png"
+>
+&lt;/p>
+&lt;p>对一批数据求均值和方差用于Normalization&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/013/assets/1795873495171.png"
+width="1664"
+height="314"
+srcset="https://morningCPU.github.io/blog/blog/p/013/assets/1795873495171_hu16137652900066014080.png 480w, https://morningCPU.github.io/blog/blog/p/013/assets/1795873495171_hu13291978674087661759.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795873495171"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/013/assets/1795873495171.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>那在推理的时候只有一条数据啊，这怎么算均值和方差&lt;/strong>&lt;/p>
+&lt;p>在训练的过程中同时会计算一个全局均值和全局方差&lt;br>
+&lt;/p>
+$$
+\mu_{\text{running}}
+=(1-m)\mu_{\text{running}}+m\mu_{\text{batch}}\\
+\sigma^2_{\text{running}}
+=(1-m)\sigma^2_{\text{running}}
++m\sigma^2_{\text{batch}}
+$$
+&lt;p>&lt;br>
+和momentum优点相同，m时超参数，一般的取值是0.1&lt;br>
+下标为batch就是当前batch计算的&lt;/p>
+&lt;p>&lt;strong>注意BN要放在激活函数之前&lt;/strong>&lt;/p>
+&lt;p>并且这里要注意一个问题，线性层的偏置因为在BN这里会减去均值&lt;br>
+$\hat z = \frac{z-\mu}{\sqrt{\sigma^2+\epsilon}}
+=\frac{(Wx+b)-\big(\mathbb{E}[Wx]+b\big)}{\sqrt{\sigma^2+\epsilon}}
+=\frac{Wx - \mathbb{E}[Wx]}{\sqrt{\sigma^2+\epsilon}}$&lt;/p>
+&lt;p>可以看到这个b消失了&lt;br>
+但是原本的这个偏置可以用BN的 $\beta$ 替代&lt;br>
+所以在使用BN的情况下线性层的偏置就没有必要了&lt;/p>
+&lt;h2 id="4-层归一化">&lt;a href="#4-%e5%b1%82%e5%bd%92%e4%b8%80%e5%8c%96" class="header-anchor">&lt;/a>4. 层归一化
+&lt;/h2>&lt;p>LayerNorm LN&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/013/assets/1795875875298.png"
+width="1599"
+height="550"
+srcset="https://morningCPU.github.io/blog/blog/p/013/assets/1795875875298_hu11114094455679366373.png 480w, https://morningCPU.github.io/blog/blog/p/013/assets/1795875875298_hu14701663644156487455.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795875875298"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/013/assets/1795875875298.png"
+>
+&lt;/p>
+&lt;p>对于序列化数据来说，没有什么特征不特征的，自然就不能有特征统计量了，所以就同一样本内部跨所有特征维度做归一化&lt;/p>
+&lt;h2 id="5-groupnorm">&lt;a href="#5-groupnorm" class="header-anchor">&lt;/a>5. GroupNorm
+&lt;/h2>&lt;p>把通道分成若干组，每组内一起计算(就是里面所有的数放一起算)&lt;/p>
+&lt;h2 id="6-rmsnorm">&lt;a href="#6-rmsnorm" class="header-anchor">&lt;/a>6. RMSNorm
+&lt;/h2>$$
+y_i=\frac{x_i}
+{\sqrt{\frac{1}{d}\sum_{j=1}^{d}x_j^2+\epsilon}}
+\gamma_i
+$$
+&lt;p>LN的简化，去掉了减去均值这个步骤，并且除以的是均方根&lt;br>
+效果和LN相当甚至更好&lt;/p></description></item><item><title>深度学习-参数初始化</title><link>https://morningCPU.github.io/blog/p/012/</link><pubDate>Sat, 28 Nov 2026 20:02:11 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/012/</guid><description>&lt;h1 id="深度学习-参数初始化">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e5%8f%82%e6%95%b0%e5%88%9d%e5%a7%8b%e5%8c%96" class="header-anchor">&lt;/a>深度学习-参数初始化
+&lt;/h1>&lt;h2 id="1-简单设置">&lt;a href="#1-%e7%ae%80%e5%8d%95%e8%ae%be%e7%bd%ae" class="header-anchor">&lt;/a>1. 简单设置
+&lt;/h2>&lt;p>&lt;strong>全部初始化为0&lt;/strong>&lt;br>
+所有计算得到的值都是0，反向传播算到的梯度也相同&lt;/p>
+&lt;p>&lt;strong>全相同&lt;/strong>&lt;br>
+对称性问题&lt;br>
+同一层的多个神经元相当于是在做同一个事情，没有意义&lt;/p>
+&lt;p>&lt;strong>为什么偏置可以全部设置为0&lt;/strong>&lt;br>
+前面的参数不同就可以了，已经起到作用了，偏置就不用复杂考虑了&lt;/p>
+&lt;blockquote>
+&lt;p>对偏置的额外处理收益太低，并且有风险，全0本身就足够了，干脆就不处理了&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="2-方差">&lt;a href="#2-%e6%96%b9%e5%b7%ae" class="header-anchor">&lt;/a>2. 方差
+&lt;/h2>&lt;p>表达的是数据的离散程度，可以用来描述数据的分布特征&lt;br>
+&lt;img src="https://morningCPU.github.io/blog/blog/p/012/assets/1795869032022.png"
+width="1608"
+height="135"
+srcset="https://morningCPU.github.io/blog/blog/p/012/assets/1795869032022_hu13121328462150474697.png 480w, https://morningCPU.github.io/blog/blog/p/012/assets/1795869032022_hu8233607560664244812.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795869032022"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/012/assets/1795869032022.png"
+>
+&lt;/p>
+&lt;p>输入的方差和输出的方差差不多，就可以大致认为它们的分布是差不多的，说明中间经过的过程对数据是稳定的，不会让数据的特征消失&lt;/p>
+&lt;p>要让方差稳定的话，这个初始的方差要是 1/n （n是输入的个数）&lt;/p>
+&lt;p>因为实际使用的话，初始化用的是自动化采集 $torch.normal(mean=0, std=xxx)$ 这里使用的标准差，所以要开个根号就是 $\frac{1}{\sqrt{n}}$&lt;/p>
+&lt;h2 id="3-初始化方法">&lt;a href="#3-%e5%88%9d%e5%a7%8b%e5%8c%96%e6%96%b9%e6%b3%95" class="header-anchor">&lt;/a>3. 初始化方法
+&lt;/h2>&lt;h3 id="31-xavier">&lt;a href="#31-xavier" class="header-anchor">&lt;/a>3.1 Xavier
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/012/assets/1795870292322.png"
+width="687"
+height="158"
+srcset="https://morningCPU.github.io/blog/blog/p/012/assets/1795870292322_hu16432422836867322421.png 480w, https://morningCPU.github.io/blog/blog/p/012/assets/1795870292322_hu13097258895454289284.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795870292322"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/012/assets/1795870292322.png"
+>
+&lt;/p>
+&lt;p>同时考虑输入和输出&lt;/p>
+&lt;h3 id="32-kaiming">&lt;a href="#32-kaiming" class="header-anchor">&lt;/a>3.2 Kaiming
+&lt;/h3>&lt;p>上面的这些初始化是对于sigmoid、tanh这些来说的，正负都有取值&lt;br>
+但是对于ReLU的话，天然会少一半，Kaiming初始化就解决了这个问题&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/012/assets/1795871155729.png"
+width="1664"
+height="191"
+srcset="https://morningCPU.github.io/blog/blog/p/012/assets/1795871155729_hu4600173796737410212.png 480w, https://morningCPU.github.io/blog/blog/p/012/assets/1795871155729_hu15419780806545690375.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795871155729"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/012/assets/1795871155729.png"
+>
+&lt;/p>
+&lt;p>少了一半就乘2回去&lt;/p></description></item><item><title>深度学习-学习率调度</title><link>https://morningCPU.github.io/blog/p/011/</link><pubDate>Sat, 28 Nov 2026 14:17:03 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/011/</guid><description>&lt;h1 id="深度学习-学习率调度">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e5%ad%a6%e4%b9%a0%e7%8e%87%e8%b0%83%e5%ba%a6" class="header-anchor">&lt;/a>深度学习-学习率调度
+&lt;/h1>&lt;h2 id="1-学习率">&lt;a href="#1-%e5%ad%a6%e4%b9%a0%e7%8e%87" class="header-anchor">&lt;/a>1. 学习率
+&lt;/h2>&lt;p>超参数中最敏感的一个&lt;/p>
+&lt;h2 id="2-学习率的基本变化要求">&lt;a href="#2-%e5%ad%a6%e4%b9%a0%e7%8e%87%e7%9a%84%e5%9f%ba%e6%9c%ac%e5%8f%98%e5%8c%96%e8%a6%81%e6%b1%82" class="header-anchor">&lt;/a>2. 学习率的基本变化要求
+&lt;/h2>&lt;p>1.训练初期用较小的lr试探性起步&lt;br>
+2.训练中期用较大的lr加快速度&lt;br>
+3.训练后期用较小的lr精细化调整&lt;br>
+&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795846986572.png"
+width="1703"
+height="661"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795846986572_hu10970611084955091185.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795846986572_hu12114263154411840784.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795846986572"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795846986572.png"
+>
+&lt;/p>
+&lt;h2 id="3-学习率调整策略">&lt;a href="#3-%e5%ad%a6%e4%b9%a0%e7%8e%87%e8%b0%83%e6%95%b4%e7%ad%96%e7%95%a5" class="header-anchor">&lt;/a>3. 学习率调整策略
+&lt;/h2>&lt;h3 id="31-线性warmup">&lt;a href="#31-%e7%ba%bf%e6%80%a7warmup" class="header-anchor">&lt;/a>3.1 线性Warmup
+&lt;/h3>&lt;p>Linear Warmup&lt;br>
+在训练开始的若干步内，让学习率从一个很小的值逐步上升到目标值&lt;br>
+&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795847270049.png"
+width="1680"
+height="270"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795847270049_hu11076418902742161762.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795847270049_hu5696988995540649823.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795847270049"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795847270049.png"
+>
+&lt;/p>
+&lt;p>可以按照步数设置，也可以按照比例设置&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795847860185.png"
+width="1567"
+height="369"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795847860185_hu1225911382743586434.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795847860185_hu17386122251224863859.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795847860185"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795847860185.png"
+>
+&lt;/p>
+&lt;blockquote>
+&lt;p>这里说一下模型训练的batch和epoch&lt;br>
+batch其实说的就是使用mini SGD会取一部分数据进行更新(比如完整数据分为10个部分，取一个使用就是一个batch)，一个batch的过程包含了前向和反向&lt;br>
+epoch就是使用了全部数据(就是把10个batch都跑了一轮，这个时候就完成了一次完整的训练)&lt;/p>
+&lt;p>可以看到一次batch是细致化的部分更新，epoch是一次完整的更新使用了所有数据&lt;br>
+所以看loss这种每一步更新的变化的话就看每一个batch的变化&lt;br>
+要看准确率这种的话就要看使用了完整数据训练的，那就要看每一个epoch的变化&lt;/p>
+&lt;/blockquote>
+&lt;h3 id="32-手动衰减">&lt;a href="#32-%e6%89%8b%e5%8a%a8%e8%a1%b0%e5%87%8f" class="header-anchor">&lt;/a>3.2 手动衰减
+&lt;/h3>&lt;p>什么时候下降，每次下降多少由人进行决定&lt;/p>
+&lt;p>&lt;strong>(1) Step decay&lt;/strong>&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795848923988.png"
+width="344"
+height="81"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795848923988_hu7855454787649688555.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795848923988_hu17714603139769154263.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795848923988"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795848923988.png"
+>
+&lt;/p>
+&lt;p>固定间隔衰减&lt;/p>
+&lt;p>&lt;strong>(2) MultiStep decay&lt;/strong>&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795848931987.png"
+width="519"
+height="114"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795848931987_hu10713013641143757137.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795848931987_hu7841717222239928788.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795848931987"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795848931987.png"
+>
+&lt;/p>
+&lt;p>自由指定节点下降&lt;/p>
+&lt;p>上面两个都是衰减一个指定的比例&lt;/p>
+&lt;p>&lt;strong>问题&lt;/strong>：&lt;/p>
+&lt;p>衰减节奏是固定的，不管模型当前收敛得好不好，到点就降&lt;/p>
+&lt;h3 id="33-自动衰减">&lt;a href="#33-%e8%87%aa%e5%8a%a8%e8%a1%b0%e5%87%8f" class="header-anchor">&lt;/a>3.3 自动衰减
+&lt;/h3>&lt;p>&lt;strong>(1) Exponential decay&lt;/strong>&lt;/p>
+&lt;p>指数衰减&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849781389.png"
+width="663"
+height="383"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795849781389_hu16328190704935633957.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795849781389_hu14692321863248059747.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795849781389"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849781389.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849377510.png"
+width="1622"
+height="169"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795849377510_hu1676650694458107066.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795849377510_hu9056635740231330932.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795849377510"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849377510.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>问题&lt;/strong>：&lt;br>
+1.对参数$\gamma$极度敏感&lt;br>
+2.衰减节奏和需求相反，前期下降快，后面越来越慢，和需求完全相反&lt;/p>
+&lt;p>&lt;strong>(2) cosine Annealing&lt;/strong>&lt;/p>
+&lt;p>余弦退火&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849805515.png"
+width="627"
+height="349"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795849805515_hu9599442568594772297.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795849805515_hu4164033395706072492.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795849805515"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849805515.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849814767.png"
+width="846"
+height="112"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795849814767_hu5972241711629125111.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795849814767_hu177182930665090095.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795849814767"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795849814767.png"
+>
+&lt;/p>
+&lt;p>变化符合期望&lt;/p>
+&lt;p>&lt;strong>(3) Cosine Annealing with Warm Restarts&lt;/strong>&lt;/p>
+&lt;p>SDGR&lt;/p>
+&lt;p>余弦退火到最小值后，重新升回到较大值，开始下一轮退火&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795850054248.png"
+width="738"
+height="408"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795850054248_hu12706364492716525368.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795850054248_hu9109797647736394707.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795850054248"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795850054248.png"
+>
+&lt;/p>
+&lt;p>使用的时候退火时长一般是倍增的&lt;/p>
+&lt;p>&lt;strong>但是现实的使用一般是Warmup + Cosine&lt;/strong>&lt;/p>
+&lt;p>&lt;strong>(4) ReduceLROnPla&lt;/strong>&lt;/p>
+&lt;p>验证集连续N轮无改善才降&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/011/assets/1795866402865.png"
+width="604"
+height="338"
+srcset="https://morningCPU.github.io/blog/blog/p/011/assets/1795866402865_hu1024608348096671031.png 480w, https://morningCPU.github.io/blog/blog/p/011/assets/1795866402865_hu7183894856120968450.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795866402865"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/011/assets/1795866402865.png"
+>
+&lt;/p>
+&lt;p>一般是用于陌生任务，不确定要训练多久&lt;/p>
+&lt;h3 id="34-onecyclelr">&lt;a href="#34-onecyclelr" class="header-anchor">&lt;/a>3.4 OneCycleLR
+&lt;/h3>&lt;p>先大步再急收&lt;br>
+前面的调度器调整的调整间隔单位都是epoch&lt;br>
+而OneCycleLR的调整间隔单位是batch&lt;/p></description></item><item><title>深度学习-损失函数</title><link>https://morningCPU.github.io/blog/p/010/</link><pubDate>Fri, 27 Nov 2026 20:35:55 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/010/</guid><description>&lt;h1 id="深度学习-损失函数">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e6%8d%9f%e5%a4%b1%e5%87%bd%e6%95%b0" class="header-anchor">&lt;/a>深度学习-损失函数
+&lt;/h1>&lt;h2 id="1-回归任务">&lt;a href="#1-%e5%9b%9e%e5%bd%92%e4%bb%bb%e5%8a%a1" class="header-anchor">&lt;/a>1. 回归任务
+&lt;/h2>&lt;h3 id="11-mse">&lt;a href="#11-mse" class="header-anchor">&lt;/a>1.1 MSE
+&lt;/h3>&lt;p>均方误差，回归任务的默认损失&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/010/assets/1795783067271.png"
+width="607"
+height="150"
+srcset="https://morningCPU.github.io/blog/blog/p/010/assets/1795783067271_hu9973328972643499500.png 480w, https://morningCPU.github.io/blog/blog/p/010/assets/1795783067271_hu10778839703101356899.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795783067271"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/010/assets/1795783067271.png"
+>
+&lt;/p>
+&lt;p>有时候平方前面加个1/2让求导结果更好看&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/010/assets/1795783163337.png"
+width="1600"
+height="638"
+srcset="https://morningCPU.github.io/blog/blog/p/010/assets/1795783163337_hu8626657861470703626.png 480w, https://morningCPU.github.io/blog/blog/p/010/assets/1795783163337_hu11966121535486094005.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795783163337"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/010/assets/1795783163337.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>MSE假设误差分布符合正态分布&lt;/strong>&lt;br>
+假设大部分的样本误差接近0&lt;/p>
+&lt;p>在这条假设下，最小化MSE就等价于最大似然估计&lt;/p>
+&lt;p>&lt;strong>缺点&lt;/strong>：&lt;br>
+平方让MSE对离群点过分敏感&lt;/p>
+&lt;p>&lt;strong>用于分类问题不合适&lt;/strong>：&lt;/p>
+&lt;ol>
+&lt;li>MSE会让差2比差1严重4倍，而在分类问题中，不同标签之间的区别是严重程度一样的&lt;/li>
+&lt;li>配置Sigmoid使用会让梯度消失&lt;/li>
+&lt;/ol>
+&lt;h2 id="2-分类任务">&lt;a href="#2-%e5%88%86%e7%b1%bb%e4%bb%bb%e5%8a%a1" class="header-anchor">&lt;/a>2. 分类任务
+&lt;/h2>&lt;h3 id="21-要求">&lt;a href="#21-%e8%a6%81%e6%b1%82" class="header-anchor">&lt;/a>2.1 要求
+&lt;/h3>&lt;ol>
+&lt;li>单调递减于输入&lt;br>
+因为对于分类任务，输入会是对这个预测正确性的打分p，p在0到1之间&lt;br>
+p越大损失越掉&lt;/li>
+&lt;li>越错惩罚要越大&lt;/li>
+&lt;li>多样本可加&lt;/li>
+&lt;/ol>
+&lt;blockquote>
+&lt;p>$-logp$ 就符合这些要求&lt;/p>
+&lt;/blockquote>
+&lt;h3 id="22-交叉熵">&lt;a href="#22-%e4%ba%a4%e5%8f%89%e7%86%b5" class="header-anchor">&lt;/a>2.2 交叉熵
+&lt;/h3>$$
+H(p,q) = -\sum_x p(x)\log q(x)
+$$
+&lt;p>越小越合拍&lt;/p>
+&lt;p>p(x)是真实情况，q(x)是预测情况&lt;/p>
+&lt;p>&lt;strong>自信息&lt;/strong> : -logp(x)&lt;br>
+表达的是一件事情发生会带来的信息量的大小&lt;br>
+一件事情发生的概率越小,带来的信息就越多。反之一件事情大概率发生，那说明现在已经有很多关于这件事情的信息了，带来的新信息就会比较少,-log正好能够很好得表示&lt;/p>
+&lt;p>所以交叉熵可以像下面一样进行直观的理解：&lt;/p>
+&lt;p>p(x)是真实发生的概率，这个是固定的&lt;br>
+而在预测模型中，可以通过自信息调整这个概率的分量&lt;br>
+一件真实发生概率很大的事件，预测发生概率很小，那么计算得到的值就会很大&lt;br>
+但是也有一个问题：&lt;strong>交叉熵天然会更看重真实分布里高频的样本，低频样本就算预测翻车，它带来的惩罚也很轻&lt;/strong>，在类别不平衡任务里，需要额外改造&lt;/p>
+&lt;h3 id="23-二分类交叉熵">&lt;a href="#23-%e4%ba%8c%e5%88%86%e7%b1%bb%e4%ba%a4%e5%8f%89%e7%86%b5" class="header-anchor">&lt;/a>2.3 二分类交叉熵
+&lt;/h3>&lt;p>BCE&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/010/assets/1795785457144.png"
+width="866"
+height="157"
+srcset="https://morningCPU.github.io/blog/blog/p/010/assets/1795785457144_hu12423018502566417141.png 480w, https://morningCPU.github.io/blog/blog/p/010/assets/1795785457144_hu1811910803294325410.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795785457144"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/010/assets/1795785457144.png"
+>
+&lt;/p>
+&lt;p>其实就是交叉熵公式，用了点技巧把求和展开了&lt;/p>
+&lt;p>并且BCE加上sigmoid会让求导非常结果非常简单，并且去掉了 $\hat{y}(1-\hat{y})$&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/010/assets/1795785633672.png"
+width="1506"
+height="175"
+srcset="https://morningCPU.github.io/blog/blog/p/010/assets/1795785633672_hu15903298641145065155.png 480w, https://morningCPU.github.io/blog/blog/p/010/assets/1795785633672_hu14638098952959960289.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795785633672"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/010/assets/1795785633672.png"
+>
+&lt;/p>
+&lt;h3 id="24-多分类交叉熵">&lt;a href="#24-%e5%a4%9a%e5%88%86%e7%b1%bb%e4%ba%a4%e5%8f%89%e7%86%b5" class="header-anchor">&lt;/a>2.4 多分类交叉熵
+&lt;/h3>&lt;p>softmax+CE&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/010/assets/1795785710292.png"
+width="1492"
+height="98"
+srcset="https://morningCPU.github.io/blog/blog/p/010/assets/1795785710292_hu5143338788452444247.png 480w, https://morningCPU.github.io/blog/blog/p/010/assets/1795785710292_hu10719592588524521782.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795785710292"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/010/assets/1795785710292.png"
+>
+&lt;/p></description></item><item><title>深度学习-梯度下降</title><link>https://morningCPU.github.io/blog/p/009/</link><pubDate>Fri, 27 Nov 2026 19:24:20 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/009/</guid><description>&lt;h1 id="深度学习-梯度下降">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e6%a2%af%e5%ba%a6%e4%b8%8b%e9%99%8d" class="header-anchor">&lt;/a>深度学习-梯度下降
+&lt;/h1>&lt;h2 id="1-导数">&lt;a href="#1-%e5%af%bc%e6%95%b0" class="header-anchor">&lt;/a>1. 导数
+&lt;/h2>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/009/assets/1795778764805.png"
+width="1289"
+height="824"
+srcset="https://morningCPU.github.io/blog/blog/p/009/assets/1795778764805_hu17066255642986066832.png 480w, https://morningCPU.github.io/blog/blog/p/009/assets/1795778764805_hu11288812422775999671.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795778764805"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/009/assets/1795778764805.png"
+>
+&lt;/p>
+&lt;p>上升最快的方向&lt;br>
+所以梯度下降的话要加上负号&lt;/p>
+&lt;blockquote>
+&lt;p>使用梯度自带刹车：越靠近最低点梯度越小&lt;/p>
+&lt;p>永远最近：只是无限逼近&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="2-优化器">&lt;a href="#2-%e4%bc%98%e5%8c%96%e5%99%a8" class="header-anchor">&lt;/a>2. 优化器
+&lt;/h2>&lt;h3 id="21-bgd">&lt;a href="#21-bgd" class="header-anchor">&lt;/a>2.1 BGD
+&lt;/h3>&lt;p>每次用全部样本&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/009/assets/1795779414005.png"
+width="685"
+height="141"
+srcset="https://morningCPU.github.io/blog/blog/p/009/assets/1795779414005_hu16151713044692986741.png 480w, https://morningCPU.github.io/blog/blog/p/009/assets/1795779414005_hu9453528342197837967.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795779414005"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/009/assets/1795779414005.png"
+>
+&lt;/p>
+&lt;p>在进行更新时，会先完整遍历整个训练集，计算所有样本损失的平均梯度，再进行更新&lt;/p>
+&lt;p>&lt;strong>优点&lt;/strong>：&lt;br>
+方向准确，全局使用，几乎没有噪声&lt;br>
+&lt;strong>缺点&lt;/strong>：&lt;br>
+训练成本高&lt;br>
+缺少随机性，这样在鞍点或梯度小的地方可能跳不出来&lt;/p>
+&lt;h3 id="22-sgd">&lt;a href="#22-sgd" class="header-anchor">&lt;/a>2.2 SGD
+&lt;/h3>&lt;p>随机梯度下降，每次更新随机抽取一个样本用于更新&lt;/p>
+&lt;p>&lt;strong>优点&lt;/strong>：&lt;br>
+计算成本低，可以跳出局部最优&lt;br>
+&lt;strong>缺点&lt;/strong>：&lt;br>
+震荡剧烈，对离群样本敏感&lt;/p>
+&lt;h3 id="23-mini-batch-sgd">&lt;a href="#23-mini-batch-sgd" class="header-anchor">&lt;/a>2.3 Mini-batch SGD
+&lt;/h3>&lt;p>使用一部分样本&lt;/p>
+&lt;h3 id="24-momentum">&lt;a href="#24-momentum" class="header-anchor">&lt;/a>2.4 Momentum
+&lt;/h3>&lt;p>加上动量，会累积前面的梯度&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/009/assets/1795780938689.png"
+width="1276"
+height="762"
+srcset="https://morningCPU.github.io/blog/blog/p/009/assets/1795780938689_hu480512082454407957.png 480w, https://morningCPU.github.io/blog/blog/p/009/assets/1795780938689_hu16229536212620352937.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795780938689"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/009/assets/1795780938689.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/009/assets/1795780980134.png"
+width="606"
+height="251"
+srcset="https://morningCPU.github.io/blog/blog/p/009/assets/1795780980134_hu17007043702064689571.png 480w, https://morningCPU.github.io/blog/blog/p/009/assets/1795780980134_hu6917216837014004029.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795780980134"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/009/assets/1795780980134.png"
+>
+&lt;/p>
+&lt;p>&lt;strong>三大作用&lt;/strong>：&lt;/p>
+&lt;ol>
+&lt;li>加速方向一致&lt;/li>
+&lt;li>抑制震荡方向&lt;/li>
+&lt;li>可以穿过局部最优点&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>缺点&lt;/strong>：&lt;br>
+可能冲过头，在最优点附近小幅度震荡&lt;/p>
+&lt;h3 id="25-adagrad">&lt;a href="#25-adagrad" class="header-anchor">&lt;/a>2.5 AdaGrad
+&lt;/h3>&lt;p>让每个参数有自己的学习率&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/009/assets/1795781283989.png"
+width="1547"
+height="258"
+srcset="https://morningCPU.github.io/blog/blog/p/009/assets/1795781283989_hu1512646978928945169.png 480w, https://morningCPU.github.io/blog/blog/p/009/assets/1795781283989_hu5466070163578125567.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795781283989"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/009/assets/1795781283989.png"
+>
+&lt;/p>
+&lt;p>对于累加多的，把学习率变小，防止过度更新&lt;br>
+对于累加少的，把学习率变大，保证充分学习&lt;/p>
+&lt;p>&lt;strong>缺点&lt;/strong>：&lt;br>
+G一直累加，这会让学习率一直变小，梯度消失&lt;/p>
+&lt;h3 id="26-rmsprop">&lt;a href="#26-rmsprop" class="header-anchor">&lt;/a>2.6 RMSProp
+&lt;/h3>&lt;p>RMS : 均方根&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/009/assets/1795781809178.png"
+width="1548"
+height="251"
+srcset="https://morningCPU.github.io/blog/blog/p/009/assets/1795781809178_hu8578894435404283468.png 480w, https://morningCPU.github.io/blog/blog/p/009/assets/1795781809178_hu2364603801251423139.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795781809178"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/009/assets/1795781809178.png"
+>
+&lt;/p>
+&lt;p>使用最近的一些(我的理解是影响力，$\beta$ 就是来调节这个的)，而不是一直加&lt;/p>
+&lt;h3 id="27-adam">&lt;a href="#27-adam" class="header-anchor">&lt;/a>2.7 Adam
+&lt;/h3>&lt;p>把自适应学习率和动量相结合&lt;/p>
+&lt;h3 id="28-adamw">&lt;a href="#28-adamw" class="header-anchor">&lt;/a>2.8 AdamW
+&lt;/h3>&lt;p>对Adam的修正&lt;br>
+主要是Adam对正则化的处理是放在梯度处理里面的，但是这样的话自适应会让这个参数的调整不合理&lt;br>
+梯度大的参数衰减不足，梯度小的过渡衰减&lt;br>
+AdamW就把梯度更新和权重衰减相分离&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/009/assets/1795782288694.png"
+width="1531"
+height="244"
+srcset="https://morningCPU.github.io/blog/blog/p/009/assets/1795782288694_hu5963124081635743480.png 480w, https://morningCPU.github.io/blog/blog/p/009/assets/1795782288694_hu3667938931302055174.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795782288694"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/009/assets/1795782288694.png"
+>
+&lt;/p>
+&lt;h3 id="29-muon">&lt;a href="#29-muon" class="header-anchor">&lt;/a>2.9 Muon
+&lt;/h3>&lt;p>将奇异值拉平&lt;br>
+解决少数方向太强、垄断训练、学习率上不去的问题&lt;/p>
+&lt;h2 id="3-实践选择">&lt;a href="#3-%e5%ae%9e%e8%b7%b5%e9%80%89%e6%8b%a9" class="header-anchor">&lt;/a>3. 实践选择
+&lt;/h2>&lt;p>&lt;strong>CV任务&lt;/strong>：&lt;br>
+SGD + Momentum&lt;/p>
+&lt;p>&lt;strong>NLP/大模型&lt;/strong>&lt;br>
+AdamW , Muon&lt;/p>
+&lt;p>&lt;strong>快速试验&lt;/strong>&lt;br>
+Adam&lt;/p>
+&lt;p>&lt;strong>稀疏/在线/短周期&lt;/strong>&lt;br>
+比如广告CTR，传统NLP&lt;br>
+AdaGrad&lt;/p></description></item><item><title>深度学习-激活函数</title><link>https://morningCPU.github.io/blog/p/008/</link><pubDate>Fri, 27 Nov 2026 16:51:42 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/008/</guid><description>&lt;h1 id="深度学习-激活函数">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e6%bf%80%e6%b4%bb%e5%87%bd%e6%95%b0" class="header-anchor">&lt;/a>深度学习-激活函数
+&lt;/h1>&lt;h2 id="1-非线性函数">&lt;a href="#1-%e9%9d%9e%e7%ba%bf%e6%80%a7%e5%87%bd%e6%95%b0" class="header-anchor">&lt;/a>1. 非线性函数
+&lt;/h2>&lt;p>为什么要同时使用线性函数和非线性函数呢，直接全部使用非线性函数不就好了&lt;/p>
+&lt;p>理论上是可以的，但是工程实现困难，想要一个好的用于非线性叠加的函数也很难&lt;br>
+而这种线性函数+激活函数的叠加方式简单好用，并且证明了可以拟合任意复杂函数&lt;/p>
+&lt;h2 id="2-好的激活函数">&lt;a href="#2-%e5%a5%bd%e7%9a%84%e6%bf%80%e6%b4%bb%e5%87%bd%e6%95%b0" class="header-anchor">&lt;/a>2. 好的激活函数
+&lt;/h2>&lt;ol>
+&lt;li>非线性&lt;/li>
+&lt;li>几乎处处可导(对于不可导点可以设定特定的值)&lt;/li>
+&lt;li>梯度值良好，不容易导致梯度消失或爆炸，最好就是接近1&lt;/li>
+&lt;li>输出零中心&lt;/li>
+&lt;li>计算便宜&lt;/li>
+&lt;li>单调、平滑、有界&lt;/li>
+&lt;/ol>
+&lt;h2 id="3-激活函数">&lt;a href="#3-%e6%bf%80%e6%b4%bb%e5%87%bd%e6%95%b0" class="header-anchor">&lt;/a>3. 激活函数
+&lt;/h2>&lt;h3 id="31-阶跃函数">&lt;a href="#31-%e9%98%b6%e8%b7%83%e5%87%bd%e6%95%b0" class="header-anchor">&lt;/a>3.1 阶跃函数
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795771455679.png"
+width="848"
+height="432"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795771455679_hu16649189896087822215.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795771455679_hu7778460559222507480.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795771455679"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795771455679.png"
+>
+&lt;/p>
+&lt;p>就是用于感知机的&lt;br>
+这里可以看到导数为0，不可用于梯度下降，所以多层无法训练&lt;/p>
+&lt;h3 id="32-sigmoid">&lt;a href="#32-sigmoid" class="header-anchor">&lt;/a>3.2 Sigmoid
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795771565198.png"
+width="855"
+height="222"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795771565198_hu14392320148122821876.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795771565198_hu6337804096647565544.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795771565198"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795771565198.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795771572268.png"
+width="736"
+height="264"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795771572268_hu14434827735099399663.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795771572268_hu9258204898613916955.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795771572268"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795771572268.png"
+>
+&lt;/p>
+&lt;p>将区间控制在0到1&lt;/p>
+&lt;p>&lt;strong>缺点：&lt;/strong>&lt;/p>
+&lt;ol>
+&lt;li>导数最大值过小，多层容易导致梯度消失，里面的参数不更新&lt;/li>
+&lt;li>所有的输出值都是正数，参数更新的灵活性下降&lt;br>
+每一个神经元上这参数的更新方向的符号都会相同(隐藏层的第一层不一定，因为前面输入层没有激活)，灵活性更弱&lt;/li>
+&lt;/ol>
+&lt;h3 id="33-tanh">&lt;a href="#33-tanh" class="header-anchor">&lt;/a>3.3 Tanh
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795775065095.png"
+width="747"
+height="203"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795775065095_hu6553493825697275955.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795775065095_hu9727577620505061685.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795775065095"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795775065095.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795775073548.png"
+width="719"
+height="248"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795775073548_hu8249700142198326038.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795775073548_hu15947576758282463342.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795775073548"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795775073548.png"
+>
+&lt;/p>
+&lt;ul>
+&lt;li>零对称&lt;/li>
+&lt;li>导数的最大值更大了&lt;/li>
+&lt;/ul>
+&lt;p>但是可以看到，对于导数，在输入偏大或输入偏小的时候导数都几乎为0，会导致梯度消失&lt;/p>
+&lt;h3 id="34-relu">&lt;a href="#34-relu" class="header-anchor">&lt;/a>3.4 ReLU
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776079466.png"
+width="813"
+height="230"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795776079466_hu16067017839173788585.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795776079466_hu8972242345565059783.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795776079466"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776079466.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776085424.png"
+width="788"
+height="276"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795776085424_hu160426908597255135.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795776085424_hu9241469603054050753.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795776085424"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776085424.png"
+>
+&lt;/p>
+&lt;h3 id="35-leaky-relu">&lt;a href="#35-leaky-relu" class="header-anchor">&lt;/a>3.5 Leaky ReLU
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776827171.png"
+width="856"
+height="108"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795776827171_hu4851315739034234438.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795776827171_hu16127070302982935622.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795776827171"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776827171.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776841032.png"
+width="736"
+height="247"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795776841032_hu8720632972974766035.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795776841032_hu7869501891682644425.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795776841032"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795776841032.png"
+>
+&lt;/p>
+&lt;p>解决Deal ReLU的问题&lt;/p>
+&lt;h3 id="36-gelu">&lt;a href="#36-gelu" class="header-anchor">&lt;/a>3.6 GELU
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777102374.png"
+width="912"
+height="270"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795777102374_hu12593240027464466969.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795777102374_hu637345668718942902.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795777102374"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777102374.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777124108.png"
+width="1318"
+height="444"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795777124108_hu7996727148795825508.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795777124108_hu5475485168804422788.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795777124108"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777124108.png"
+>
+&lt;/p>
+&lt;h3 id="37-swishsilu">&lt;a href="#37-swishsilu" class="header-anchor">&lt;/a>3.7 Swish/SiLU
+&lt;/h3>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777284857.png"
+width="848"
+height="77"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795777284857_hu13625486959103267007.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795777284857_hu2238439396760669120.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795777284857"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777284857.png"
+>
+&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777305149.png"
+width="1324"
+height="454"
+srcset="https://morningCPU.github.io/blog/blog/p/008/assets/1795777305149_hu11165742581994856466.png 480w, https://morningCPU.github.io/blog/blog/p/008/assets/1795777305149_hu1708856577268987431.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795777305149"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/008/assets/1795777305149.png"
+>
+&lt;/p></description></item><item><title>深度学习-反向传播</title><link>https://morningCPU.github.io/blog/p/007/</link><pubDate>Fri, 27 Nov 2026 16:24:35 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/007/</guid><description>&lt;h1 id="神经网络-反向传播">&lt;a href="#%e7%a5%9e%e7%bb%8f%e7%bd%91%e7%bb%9c-%e5%8f%8d%e5%90%91%e4%bc%a0%e6%92%ad" class="header-anchor">&lt;/a>神经网络-反向传播
+&lt;/h1>&lt;h2 id="1-诞生的环境">&lt;a href="#1-%e8%af%9e%e7%94%9f%e7%9a%84%e7%8e%af%e5%a2%83" class="header-anchor">&lt;/a>1. 诞生的环境
+&lt;/h2>&lt;p>多层神经网络训练困难&lt;/p>
+&lt;h2 id="2-简介">&lt;a href="#2-%e7%ae%80%e4%bb%8b" class="header-anchor">&lt;/a>2. 简介
+&lt;/h2>&lt;p>主要就是利用链式法则，从而知道每个参数对损失函数的偏导，从而知道要怎么更新&lt;/p>
+&lt;blockquote>
+&lt;p>一个理解是：&lt;br>
+通过求得每一个的偏导就知道怎么调整参数能够让损失最快下降&lt;/p>
+&lt;p>还有一个直观理解就是：&lt;br>
+能够知道每个参数对这个损失要负多大的责任&lt;br>
+为什么可以这样直观理解呢&lt;br>
+因为可以这样看：偏导越大，参数变化同一个幅度，损失的变化就越大，这样就可以直观的认为它的责任越大，当然这个值是相对值不是实际值，可以比较大小，但是没有实际意义&lt;/p>
+&lt;/blockquote>
+&lt;p>反向就是说，这个求偏导的过程中是，从后面到前面一步步求的，每一次的求导同时也可以使用到上一步求导得到的值&lt;/p>
+&lt;h2 id="3-模型训练的过程">&lt;a href="#3-%e6%a8%a1%e5%9e%8b%e8%ae%ad%e7%bb%83%e7%9a%84%e8%bf%87%e7%a8%8b" class="header-anchor">&lt;/a>3. 模型训练的过程
+&lt;/h2>&lt;ol>
+&lt;li>初始化参数&lt;/li>
+&lt;li>前向传播（先预测一下，要先得到误差才知道怎么更新）&lt;/li>
+&lt;li>计算损失&lt;/li>
+&lt;li>反向传播&lt;/li>
+&lt;li>梯度下降&lt;/li>
+&lt;li>迭代&lt;/li>
+&lt;li>得到模型&lt;/li>
+&lt;/ol></description></item><item><title>深度学习-MLP到神经网络</title><link>https://morningCPU.github.io/blog/p/006/</link><pubDate>Fri, 27 Nov 2026 16:05:17 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/006/</guid><description>&lt;h1 id="深度学习-mlp到神经网络">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-mlp%e5%88%b0%e7%a5%9e%e7%bb%8f%e7%bd%91%e7%bb%9c" class="header-anchor">&lt;/a>深度学习-MLP到神经网络
+&lt;/h1>&lt;h2 id="1-多层感知机的一般结构">&lt;a href="#1-%e5%a4%9a%e5%b1%82%e6%84%9f%e7%9f%a5%e6%9c%ba%e7%9a%84%e4%b8%80%e8%88%ac%e7%bb%93%e6%9e%84" class="header-anchor">&lt;/a>1. 多层感知机的一般结构
+&lt;/h2>&lt;p>多层感知机 (MLP)&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/006/assets/1795767003707.png"
+width="796"
+height="402"
+srcset="https://morningCPU.github.io/blog/blog/p/006/assets/1795767003707_hu11860114436455938742.png 480w, https://morningCPU.github.io/blog/blog/p/006/assets/1795767003707_hu572715182009417518.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795767003707"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/006/assets/1795767003707.png"
+>
+&lt;/p>
+&lt;p>多个感知机之间按层排列，层间进行全连接&lt;/p>
+&lt;p>输入层接收原始特征，隐藏层进行中间的特征提取与运算，输出层给出最终的结果&lt;/p>
+&lt;h2 id="2-激活函数">&lt;a href="#2-%e6%bf%80%e6%b4%bb%e5%87%bd%e6%95%b0" class="header-anchor">&lt;/a>2. 激活函数
+&lt;/h2>&lt;p>多层线性变换的叠加依旧是一个线性变换&lt;/p>
+&lt;p>要增加激活函数，增加非线性&lt;/p></description></item><item><title>深度学习-感知机</title><link>https://morningCPU.github.io/blog/p/005/</link><pubDate>Fri, 27 Nov 2026 15:12:48 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/005/</guid><description>&lt;h1 id="深度学习-感知机">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e6%84%9f%e7%9f%a5%e6%9c%ba" class="header-anchor">&lt;/a>深度学习-感知机
+&lt;/h1>&lt;h2 id="1-作用">&lt;a href="#1-%e4%bd%9c%e7%94%a8" class="header-anchor">&lt;/a>1. 作用
+&lt;/h2>&lt;p>给定一组输入数据，自动找到一条决策边界，将不同类别的数据正确区分&lt;/p>
+&lt;blockquote>
+&lt;p>包含了神经网络的所有核心要素 ： 输入、权重、求和、激活、误差反馈、参数更新&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="2-基本结构">&lt;a href="#2-%e5%9f%ba%e6%9c%ac%e7%bb%93%e6%9e%84" class="header-anchor">&lt;/a>2. 基本结构
+&lt;/h2>&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/005/assets/1795763961261.png"
+width="1805"
+height="531"
+srcset="https://morningCPU.github.io/blog/blog/p/005/assets/1795763961261_hu2981775223626039598.png 480w, https://morningCPU.github.io/blog/blog/p/005/assets/1795763961261_hu14767414644557055127.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795763961261"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/005/assets/1795763961261.png"
+>
+&lt;/p>
+&lt;p>对输入做加权求和，与阈值比较做出判断，根据错误反馈进行调整&lt;/p>
+&lt;blockquote>
+&lt;p>错误修正公式：&lt;br>
+$w_i \leftarrow w_i + \eta \cdot (y - \hat{y}) \cdot x_i$&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="3-重大问题">&lt;a href="#3-%e9%87%8d%e5%a4%a7%e9%97%ae%e9%a2%98" class="header-anchor">&lt;/a>3. 重大问题
+&lt;/h2>&lt;p>XOR(异或)问题无法解决&lt;br>
+这是因为异或线性不可分&lt;/p></description></item><item><title>深度学习-概述</title><link>https://morningCPU.github.io/blog/p/004/</link><pubDate>Fri, 27 Nov 2026 14:52:48 +0800</pubDate><guid>https://morningCPU.github.io/blog/p/004/</guid><description>&lt;h1 id="深度学习-概述">&lt;a href="#%e6%b7%b1%e5%ba%a6%e5%ad%a6%e4%b9%a0-%e6%a6%82%e8%bf%b0" class="header-anchor">&lt;/a>深度学习-概述
+&lt;/h1>&lt;blockquote>
+&lt;p>学习来源 ： &lt;a class="link" href="https://www.bilibili.com/video/BV1NMVn6vE7o/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1NMVn6vE7o/&lt;/a>
+&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="1-本质">&lt;a href="#1-%e6%9c%ac%e8%b4%a8" class="header-anchor">&lt;/a>1. 本质
+&lt;/h2>&lt;p>AI &amp;gt; ML &amp;gt; DL&lt;br>
+深度学习就是用多层神经网络提取特征学习数据这种数据学习方式进行学习的方法&lt;/p>
+&lt;h2 id="2-应用">&lt;a href="#2-%e5%ba%94%e7%94%a8" class="header-anchor">&lt;/a>2. 应用
+&lt;/h2>&lt;ul>
+&lt;li>计算机时间 CV&lt;/li>
+&lt;li>自然语言处理 NLP&lt;/li>
+&lt;li>智能语音&lt;/li>
+&lt;li>推荐系统&lt;/li>
+&lt;/ul>
+&lt;h2 id="3-与机器学习的不同">&lt;a href="#3-%e4%b8%8e%e6%9c%ba%e5%99%a8%e5%ad%a6%e4%b9%a0%e7%9a%84%e4%b8%8d%e5%90%8c" class="header-anchor">&lt;/a>3. 与机器学习的不同
+&lt;/h2>&lt;p>机器学习需要人工提取特征，这个过程本身是不容易的，深度学习可以通过多层神经网络自动完成这个特征提取的过程&lt;/p>
+&lt;p>也就是说机器学习处理的基本上是结构化数据，对于非结构化数据需要人工进行特征工程提取特征从而整理得到结构化数据，而深度学习就可以直接对非结构化数据进行学习&lt;/p>
+&lt;h2 id="4-实现原理">&lt;a href="#4-%e5%ae%9e%e7%8e%b0%e5%8e%9f%e7%90%86" class="header-anchor">&lt;/a>4. 实现原理
+&lt;/h2>&lt;p>逐层抽象&lt;/p>
+&lt;p>&lt;img src="https://morningCPU.github.io/blog/blog/p/004/assets/1795763089583.png"
+width="844"
+height="343"
+srcset="https://morningCPU.github.io/blog/blog/p/004/assets/1795763089583_hu10797764016112720370.png 480w, https://morningCPU.github.io/blog/blog/p/004/assets/1795763089583_hu11445397694942975931.png 1024w"
+loading="lazy"
+decoding="async"
+alt="1795763089583"
+class="article-content-image"
+data-lightbox-src="https://morningCPU.github.io/blog/blog/p/004/assets/1795763089583.png"
+>
+&lt;/p>
+&lt;p>主要就是三个层级：输入层，隐藏层，输出层&lt;br>
+逐层抽象提取特征，最后进行预测&lt;/p></description></item></channel></rss>

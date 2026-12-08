@@ -1,0 +1,11 @@
+<section class="article-content">
+    {{- $content := .Content -}}
+    {{- if findRE `(?m)^ {0,3}=+[ \t]*\r?$` .RawContent -}}
+        {{- $markdown := .RenderShortcodes | string -}}
+        {{- $protected := partial "article/components/protect-display-math.html" $markdown -}}
+        {{- if ne $protected $markdown -}}
+            {{- $content = .RenderString (dict "display" "block") $protected -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $content | replaceRE `(?s)(<table>.+?</table>)` `<div class="table-wrapper">${1}</div>` | safeHTML -}}
+</section>

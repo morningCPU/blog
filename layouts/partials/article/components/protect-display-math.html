@@ -1,0 +1,39 @@
+{{- /* Goldmark recognizes Setext headings before it recognizes math passthroughs.
+     Keep standalone equality operators within the equation by joining them to
+     the next TeX line in the render input. Markdown source stays untouched. */ -}}
+{{- $lines := slice -}}
+{{- $equation := slice -}}
+{{- $closing := "" -}}
+{{- $fence := "" -}}
+{{- range split . "\n" -}}
+    {{- $line := . -}}
+    {{- $marker := strings.TrimRight " \t\r" (replaceRE `^ {0,3}` "" $line) -}}
+    {{- if $closing -}}
+        {{- $equation = $equation | append $line -}}
+        {{- if eq $marker $closing -}}
+            {{- $block := delimit $equation "\n" -}}
+            {{- $block = replaceRE `(?m)^( {0,3}=+)[ \t]*\r?\n` "${1} " $block -}}
+            {{- $lines = $lines | append $block -}}
+            {{- $closing = "" -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $fenceMarker := findRE "^(?:`{3,}|~{3,})" $marker 1 -}}
+        {{- if $fence -}}
+            {{- if and (hasPrefix $marker $fence) (not (strings.TrimLeft (substr $fence 0 1) $marker)) -}}
+                {{- $fence = "" -}}
+            {{- end -}}
+        {{- else if $fenceMarker -}}
+            {{- $fence = index $fenceMarker 0 -}}
+        {{- else if in (slice "$$" `\[`) $marker -}}
+            {{- $closing = cond (eq $marker "$$") "$$" `\]` -}}
+            {{- $equation = slice $line -}}
+        {{- end -}}
+        {{- if not $closing -}}
+            {{- $lines = $lines | append $line -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- if $closing -}}
+    {{- $lines = $lines | append (delimit $equation "\n") -}}
+{{- end -}}
+{{- return delimit $lines "\n" -}}
